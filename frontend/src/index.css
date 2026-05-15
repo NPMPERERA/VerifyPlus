@@ -1,0 +1,122 @@
+:root {
+  --color-bg-1: #e0e7ff;
+  --color-bg-2: #f0f4f8;
+  --color-primary: #4a90e2;
+  --color-primary-dark: #357ab8;
+  --color-text: #2a3b5d;
+  --color-text-muted: #6b7a99;
+  --color-card: #ffffff;
+  --color-border: #e9eef6;
+  --color-input-bg: #f7fafd;
+  --color-input-border: #cfd8e3;
+  --color-error: #ff4d4f;
+  --color-error-bg: #ffe6e6;
+  --color-success: #28a745;
+  --color-success-bg: #e9f9ee;
+  --shadow-sm: 0 2px 8px rgba(60, 80, 120, 0.08);
+  --shadow-md: 0 4px 16px rgba(60, 80, 120, 0.10);
+  --shadow-lg: 0 12px 40px rgba(60, 80, 120, 0.16);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --gradient-primary: linear-gradient(90deg, #4a90e2 0%, #357ab8 100%);
+  --gradient-bg: linear-gradient(120deg, #e0e7ff 0%, #f0f4f8 100%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  /* Stop unexpected horizontal scroll on narrow viewports */
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--gradient-bg);
+  min-height: 100vh;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+/* Long strings (emails, account numbers, JWT-ish tokens, etc.) must
+   never push a container wider than the viewport. */
+.vp-break {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+
+/* Reusable card; lets us shrink padding & font sizes on phones. */
+.vp-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(60, 80, 120, 0.06);
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .vp-card {
+    padding: 18px !important;
+    border-radius: 14px !important;
+  }
+  /* Tighten the dashboard outer gutter */
+  .vp-dashboard-grid {
+    padding: 0 12px !important;
+    gap: 14px !important;
+  }
+  /* Allow flex rows holding avatar + text + badge to wrap on phones */
+  .vp-row-wrap {
+    flex-wrap: wrap !important;
+  }
+  .vp-row-wrap > .vp-row-grow {
+    flex-basis: 100%;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: var(--color-text);
+}
+
+/* Subtle entrance for cards on first paint */
+@keyframes vp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vp-fade-up {
+  animation: vp-fade-up 0.35s ease-out both;
+}
